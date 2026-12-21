@@ -25,6 +25,9 @@ no matter how kylemair.com is hosted.
 
 ## 1. Pick the server
 
+Just for yourself? [docs/cloud.md](../docs/cloud.md) is simpler: one player, no domain, no
+open ports.
+
 The game server is the only part that costs anything. See
 [cheap and free options](#cheap-and-free-hosting) below.
 

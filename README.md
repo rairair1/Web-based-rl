@@ -33,6 +33,9 @@ of porting RuneLite to WebAssembly.
 > It shows the same page, but without the edge-swipe and home-indicator conflicts, with
 > Taptic feedback and with the Jagex login kept in the Keychain.
 
+> **No PC to leave on?** [docs/cloud.md](docs/cloud.md) sets this up on a small cloud
+> server instead (free to about €6 a month), reachable only from your own devices.
+
 > **Hosting for friends?** See [deploy/README.md](deploy/README.md). It gives each
 > person their own RuneLite at `play.yourdomain.com/<name>/` with automatic HTTPS. Read
 > its risks section first: Jagex hasn't said anything about streaming RuneLite, and
@@ -66,7 +69,8 @@ Don't expose port 8080 to the internet directly. The easiest secure option is
 tailscale serve --bg 8080      # https://<machine>.<tailnet>.ts.net
 ```
 
-Set `RLWEB_SECURE_COOKIE: "1"` in `docker-compose.yml` when you use HTTPS. Any reverse
+Add `RLWEB_SECURE_COOKIE=1` to `.env` when you use HTTPS, and `RLWEB_LISTEN=127.0.0.1:8080`
+so the page is only reachable through Tailscale. Any reverse
 proxy with TLS (Caddy, nginx) also works, as long as it forwards WebSockets.
 
 ## Logging in to the game
@@ -137,6 +141,7 @@ untouched:
 | `RLWEB_PASSWORD` | (required) | Web login password |
 | `RLWEB_GEOMETRY` | `1280x720` | Starting virtual screen size; resize mode changes it to fit each device |
 | `RLWEB_SECURE_COOKIE` | `0` | Set to `1` when served over HTTPS |
+| `RLWEB_LISTEN` | `8080` | Host address and port Docker publishes (Compose only). `127.0.0.1:8080` keeps it off the network, behind Tailscale or a proxy |
 | `RUNELITE_ARGS` | (empty) | Extra launcher arguments (RuneLite never sees `RLWEB_*` variables) |
 | `RLWEB_PORT` | `8080` | Web server port inside the container |
 | `RLWEB_BASE_PATH` | `/` | URL prefix when a reverse proxy serves the app under a path (for example `/kyle/`) |

@@ -3,14 +3,16 @@ services:
     build: .
     image: runelite-web
     ports:
-      - "8080:8080"
+      # RLWEB_LISTEN=127.0.0.1:8080 in .env keeps it off the network, for use
+      # behind Tailscale or a reverse proxy on the same machine.
+      - "${RLWEB_LISTEN:-8080}:8080"
     environment:
       # Required. Put it in a .env file next to this one: RLWEB_PASSWORD=...
       RLWEB_PASSWORD: ${RLWEB_PASSWORD:?Set RLWEB_PASSWORD in .env}
       # Starting size of the virtual screen; phones resize it automatically.
       RLWEB_GEOMETRY: 1280x720
       # Set to 1 when serving over HTTPS (e.g. behind Tailscale or Caddy).
-      RLWEB_SECURE_COOKIE: "0"
+      RLWEB_SECURE_COOKIE: ${RLWEB_SECURE_COOKIE:-0}
     volumes:
       - rlweb-data:/data
     shm_size: 512m
