@@ -1,0 +1,41 @@
+name: iOS app
+
+on:
+  push:
+    paths: ['ios/**', 'web/**', '.github/workflows/ios.yml']
+  pull_request:
+    paths: ['ios/**', 'web/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Build for the simulator (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project RuneLiteWeb.xcodeproj -scheme RuneLiteWeb -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO | tee build.log
+      - name: Check that delegate methods match WebKit's
+        # A delegate method whose signature drifts from the SDK still compiles,
+        # but WebKit never calls it (and confirm() would always return false).
+        run: "! grep -E 'nearly matches|warning: .*(WKUIDelegate|WKNavigationDelegate|WKDownloadDelegate)' build.log"
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test

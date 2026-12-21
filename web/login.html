@@ -50,6 +50,12 @@
         color: #000;
         font-weight: 600;
       }
+      button.secondary {
+        background: transparent;
+        border-color: #444;
+        color: #eee;
+        font-weight: 400;
+      }
       .error {
         color: #ff7b7b;
         margin: 0;
@@ -70,6 +76,7 @@
         autofocus
       />
       <button type="submit">Sign in</button>
+      <button id="app-servers" type="button" class="secondary" hidden>Change server</button>
     </form>
     <script src="js/login.js"></script>
   </body>

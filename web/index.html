@@ -82,7 +82,10 @@
             >Pinch zoom step <output></output> px
             <input name="pinchStepPx" type="range" min="15" max="100" step="5" />
           </label>
-          <label class="check"><input name="haptics" type="checkbox" /> Vibrate on long-press (Android)</label>
+          <label class="check"
+            ><input name="haptics" type="checkbox" />
+            <span id="haptics-label">Vibrate on long-press (Android)</span></label
+          >
         </fieldset>
 
         <fieldset>
@@ -138,6 +141,7 @@
           <div class="row">
             <button id="runelite-restart" type="button">Restart RuneLite</button>
             <button type="submit" formaction="logout" formmethod="post">Log out</button>
+            <button id="app-servers" type="button" hidden>Change server</button>
           </div>
         </fieldset>
 

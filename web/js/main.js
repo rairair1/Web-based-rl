@@ -2,6 +2,7 @@ import RFB from '../novnc/core/rfb.js';
 import { GestureEngine } from './gestures.js';
 import { DeviceSession, sessionFromCredentials } from './jagex.js';
 import { Keyboard } from './keyboard.js';
+import { haptic, isNativeApp, showServerList } from './native.js';
 import { PROFILE_DEFAULTS, ProfileStore } from './profiles.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -130,7 +131,7 @@ const gestures = new GestureEngine({
   feedback(event, info) {
     if (event === 'longpress') {
       showRing(info.cx, info.cy, 'hold');
-      if (settings.haptics) navigator.vibrate?.(15);
+      if (settings.haptics) haptic();
     } else if (event === 'tap') {
       showRing(info.cx, info.cy, info.right ? 'right' : 'tap');
       setMenuButton(false);
@@ -258,6 +259,15 @@ bindButton('#btn-fullscreen', () => {
   else document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
 });
 bindButton('#btn-settings', () => openSettings());
+
+// The iOS app is already full screen, has real haptics and can switch servers.
+if (isNativeApp()) {
+  document.body.classList.add('native-app');
+  $('#btn-fullscreen').hidden = true;
+  $('#haptics-label').textContent = 'Haptic tap on long-press';
+  $('#app-servers').hidden = false;
+  $('#app-servers').addEventListener('click', () => showServerList());
+}
 
 const fkeys = $('#fkeys');
 for (let i = 1; i <= 12; i++) {

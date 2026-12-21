@@ -29,6 +29,10 @@ laptop or remote desktop does.
 See [docs/feasibility.md](docs/feasibility.md) for why this streams the client instead
 of porting RuneLite to WebAssembly.
 
+> **On iPhone or iPad?** You can also build the native app in [`ios/`](ios/README.md).
+> It shows the same page, but without the edge-swipe and home-indicator conflicts, with
+> Taptic feedback and with the Jagex login kept in the Keychain.
+
 > **Hosting for friends?** See [deploy/README.md](deploy/README.md). It gives each
 > person their own RuneLite at `play.yourdomain.com/<name>/` with automatic HTTPS. Read
 > its risks section first: Jagex hasn't said anything about streaming RuneLite, and
@@ -160,5 +164,7 @@ web/js/profiles.js    profile storage (host + per-device choice)
 web/js/main.js        wiring: video, toolbar, settings
 server/supervisor.py  runs RuneLite, restarts it, passes the device's Jagex session
 web/js/jagex.js       reads credentials.properties, keeps the session on the device
+web/js/native.js      bridge to the iOS app (haptics, Keychain, server list)
 scripts/entrypoint.sh starts Xvnc, the window manager and the server
+ios/                  native iOS app that hosts the web app (see ios/README.md)
 ```

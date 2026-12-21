@@ -1,3 +1,5 @@
+import { nativeStorage } from './native.js';
+
 // Jagex Account session, stored on this device only (like the official app
 // keeps you signed in). The host never saves it: when RuneLite starts without
 // a session, this device sends it again, and RuneLite gets it in memory.
@@ -112,6 +114,9 @@ export class DeviceSession {
 }
 
 function safeLocalStorage() {
+  // In the iOS app the session goes to the Keychain instead of web storage.
+  const native = nativeStorage();
+  if (native) return native;
   try {
     return window.localStorage;
   } catch {

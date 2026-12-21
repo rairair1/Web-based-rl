@@ -1,0 +1,58 @@
+# XcodeGen spec: run `xcodegen generate` in this folder to create RuneLiteWeb.xcodeproj.
+name: RuneLiteWeb
+options:
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  RuneLiteWeb:
+    type: application
+    platform: iOS
+    sources:
+      - RuneLiteWeb
+    settings:
+      base:
+        # Change this to an identifier under your own Apple developer account.
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.RuneLiteWeb
+        PRODUCT_NAME: RuneLiteWeb
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+    info:
+      path: RuneLiteWeb/Info.plist
+      properties:
+        CFBundleDisplayName: RuneLite Web
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: true
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+        NSLocalNetworkUsageDescription: Connects to the RuneLite Web server on your home network.
+        NSAppTransportSecurity:
+          # The app is a browser for your own server, which may be plain HTTP on
+          # your LAN. Use HTTPS (for example Tailscale) whenever you leave home.
+          NSAllowsArbitraryLoadsInWebContent: true
+          NSAllowsLocalNetworking: true

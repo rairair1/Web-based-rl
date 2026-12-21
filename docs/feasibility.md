@@ -18,6 +18,9 @@ architecture for approach B.
 > **Status:** approach B is implemented in this repository. See the [README](../README.md).
 > The first version streams video over VNC (noVNC) instead of WebRTC, which is simpler
 > and fast enough for OSRS's 600 ms ticks. WebRTC remains a possible upgrade.
+> For iOS there is also a native app in [`ios/`](../ios/README.md) that hosts the same web
+> app. It adds haptics, Keychain storage and control over edge swipes, while RuneLite
+> itself still runs on the server.
 
 ---
 
